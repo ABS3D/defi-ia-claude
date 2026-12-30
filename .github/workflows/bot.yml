@@ -1,0 +1,43 @@
+name: Bot paper trading
+
+on:
+  schedule:
+    # Chaque heure : surveillance du stop. Decisions apres chaque cloture 4 h.
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Que lancer ?"
+        type: choice
+        options: [test, backtest, bot]
+        default: test
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+      ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lancer
+        shell: bash
+        run: python3 bot.py ${{ inputs.mode || 'bot' }} 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Enregistrer les resultats
+        if: always() && (inputs.mode || 'bot') == 'bot'
+        run: |
+          git config user.name "bot-defi"
+          git config user.email "bot-defi@users.noreply.github.com"
+          git add etat.json journal.csv decisions.csv TABLEAU.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Mise a jour du bot"
+          git pull --rebase
+          git push
