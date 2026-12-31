@@ -1,0 +1,15 @@
+{
+  "plateforme": "alpaca-paper",
+  "cash": 200.0,
+  "position": null,
+  "derniere": null,
+  "pertes_suite": 0,
+  "sommet": 200.0,
+  "drawdown_max": 0.0,
+  "valeur": 200.0,
+  "prix": null,
+  "arrete": false,
+  "termine": false,
+  "temoin_btc": null,
+  "temoin_valeur": 200.0
+}
