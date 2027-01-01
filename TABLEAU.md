@@ -5,10 +5,10 @@ Compte de demonstration Alpaca, argent fictif.
 | | |
 |---|---|
 | Statut | En cours |
-| Dernier passage (UTC) | 2027-01-01 09:38 |
-| Prix BTC | 49461.478 |
+| Dernier passage (UTC) | 2027-01-01 18:06 |
+| Prix BTC | 49119.1 |
 | **Valeur du compte** | **200.00 $** (+0.00 %) |
-| Temoin (achat le jour 1) | 193.91 $ (-3.05 %) |
+| Temoin (achat le jour 1) | 192.56 $ (-3.72 %) |
 | Drawdown max | 0.00 % |
 | Position | aucune |
 | Trades clotures | 0 |
