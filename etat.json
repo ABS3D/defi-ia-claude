@@ -2,14 +2,14 @@
   "plateforme": "alpaca-paper",
   "cash": 200.0,
   "position": null,
-  "derniere": 1798819200000,
+  "derniere": 1798848000000,
   "pertes_suite": 0,
   "sommet": 200.0,
   "drawdown_max": 0.0,
   "valeur": 200.0,
-  "prix": 47011.807,
+  "prix": 46798.928,
   "arrete": false,
   "termine": false,
   "temoin_btc": 0.003920333714643939,
-  "temoin_valeur": 184.30197196843395
+  "temoin_valeur": 183.46741524759426
 }
